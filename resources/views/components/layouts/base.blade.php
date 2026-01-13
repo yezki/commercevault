@@ -8,11 +8,15 @@
               content="width=device-width, initial-scale=1.0">
         <meta name="csrf-token"
               content="{{ csrf_token() }}">
-        <title> Sheaf UI {{ isset($title) ? '| ' . $title : '' }}</title>
-        <link rel="icon" type="image/x-icon" href="{{ asset('favicon.png') }}">
+        <title>{{ isset($title) ? $title . ' |' : '' }} CommerceVault</title>
+        <link rel="icon" type="image/x-icon" href="{{ asset('commercevault.svg') }}">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
-        
+
         <style>
             /* gives the progress bar primary color */
             :root {
@@ -22,7 +26,7 @@
 
 </head>
     <script>
-        // this is script is essentiel to prevent page's flicker at render time
+        // this is script is essential to prevent page's flicker at render time
         const loadDarkMode = () => {
             const theme = localStorage.getItem('theme') ?? 'system'
 
@@ -40,8 +44,8 @@
             loadDarkMode();
         });
     </script>
-    
-    <body class="bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50">
+
+    <body class="h-full bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50">
 
         {{ $slot }}
 
