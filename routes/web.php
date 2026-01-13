@@ -13,8 +13,6 @@ use App\Livewire\Settings\Account;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', Livewire\Home::class)->name('home');
-
 /** AUTH ROUTES */
 Route::get('/register', Register::class)->name('register');
 
@@ -25,7 +23,7 @@ Route::get('/forgot-password', ForgotPassword::class)->name('forgot-password');
 Route::get('reset-password/{token}', ResetPassword::class)->name('password.reset');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', Dashboard::class)->name('dashboard');
+    Route::get('/', Dashboard::class)->name('dashboard');
     Route::get('/settings/account', Account::class)->name('settings.account');
 });
 

@@ -1,6 +1,10 @@
 {{-- once I build the sidebar, header and navlist components I will refactor to them (asap) --}}
+<x-slot:title>
+    Test
+</x-slot>
+
 <div class="flex gap-6 mt-50">
-    <x-ui.card 
+    <x-ui.card
         size="xl"
         class="mx-auto"
     >
@@ -15,8 +19,8 @@
             and accessibility for modern web development.
         </x-ui.text>
     </x-ui.card>
-    
-    <x-ui.card 
+
+    <x-ui.card
         size="xl"
         class="mx-auto"
     >

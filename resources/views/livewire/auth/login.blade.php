@@ -1,44 +1,58 @@
 <x-slot:title>
-    Login to Sheaf
+    Login
 </x-slot>
 
-<form 
-    wire:submit="login"
-    class="mx-auto w-full max-w-md space-y-4"
->
-
-    <div class="space-y-4">
-        <x-ui.field>
-            <x-ui.label>email address</x-ui.label>
-            <x-ui.input
-                wire:model="form.email"
-            />
-            <x-ui.error name="form.email" />
-        </x-ui.field>
-
-        <x-ui.field>
-            <x-ui.label>password</x-ui.label>
-            <x-ui.input
-                wire:model="form.password"
-                type='password'
-                revealable
-            />
-            <x-ui.error name="form.password" />
-        </x-ui.field>
+<div class="flex flex-col w-full">
+    <div class="py-4">
+        <h1 class="text-2xl text-center">Log in to your account</h1>
+        <h2 class="my-2 text-sm opacity-75 text-center">
+            Enter your email and password below to log in
+        </h2>
     </div>
 
-    <x-ui.button 
-        class="w-full"
-        type="submit"
+    <form
+        wire:submit="login"
+        class="mx-auto w-full max-w-md space-y-4"
     >
-        Log in
-    </x-ui.button>
 
-    <x-ui.link
-        variant="soft" 
-        href="{{ route('register') }}"
-    >
-        I dont have an account? 
-        <span class="underline">Sign up</span>
-    </x-ui.link>
-</form>
+        <div class="space-y-4">
+            <x-ui.field>
+                <x-ui.label>Email Address</x-ui.label>
+                <x-ui.input
+                    wire:model="form.email"
+                    placeholder="johndoe@mail.com"
+                />
+                <x-ui.error name="form.email" />
+            </x-ui.field>
+
+            <x-ui.field>
+                <x-ui.label>Password</x-ui.label>
+                <x-ui.input
+                    wire:model="form.password"
+                    type='password'
+                    placeholder="******"
+                    revealable
+                />
+                <x-ui.error name="form.password" />
+            </x-ui.field>
+        </div>
+
+        <x-ui.button
+            class="w-full"
+            type="submit"
+        >
+            Log in
+        </x-ui.button>
+
+        <div class="w-full flex justify-center gap-x-1">
+            <span class="text-sm">Don't have an account?</span>
+            <x-ui.link
+                variant="soft"
+                href="{{ route('register') }}"
+                class="text-sm hover:underline"
+            >
+                Register
+            </x-ui.link>
+        </div>
+    </form>
+</div>
