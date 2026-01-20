@@ -10,7 +10,6 @@
     --radius-box: 0.5rem;
 }
 
-
 @layer theme {
     .dark {
         --color-primary: var(--color-white) !important ;

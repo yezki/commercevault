@@ -45,7 +45,7 @@
         });
     </script>
 
-    <body class="h-full bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50">
+    <body class="bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
 
         {{ $slot }}
 
@@ -56,5 +56,4 @@
         </script>
         <x-ui.toast :maxToasts="1" />
     </body>
-
 </html>

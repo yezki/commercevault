@@ -12,4 +12,11 @@
 }
 
 
- @custom-variant dark (&:where(.dark, .dark *)); /* By Sheaf.dev */
+
+@custom-variant dark (&:where(.dark, .dark *)); /* By Sheaf.dev */
+
+html,
+body,
+:root {
+    height: 100%;
+}
