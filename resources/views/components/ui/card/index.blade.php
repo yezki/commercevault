@@ -9,10 +9,10 @@
         'xl' => 'max-w-xl',
         '2xl' =>  'max-w-2xl',
     };
-    
+
     $classes = [
-        'bg-white dark:bg-neutral-900 border border-black/10 dark:border-white/10 ',
-        'hover:dark:bg-[--alpha(var(--color-white)/4%)] hover:bg-[--alpha(var(--color-neutral-900)/4%)]',
+        'bg-white dark:bg-neutral-800 border border-black/10 dark:border-white/10 ',
+        'hover:dark:bg-[--alpha(var(--color-white)/4%)] hover:bg-[--alpha(var(--color-neutral-800)/4%)]',
         '[:where(&)]:p-4 [:where(&)]:rounded-lg',
         $variantClasses
     ];
