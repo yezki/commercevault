@@ -10,11 +10,16 @@
         </h2>
     </div>
 
+    @if ($errors->has('auth'))
+    <x-ui.alerts type="error" class="mb-4">
+        {{ $errors->first('auth') }}
+    </x-ui.alerts>
+    @endif
+
     <form
         wire:submit="login"
         class="mx-auto w-full max-w-md space-y-4"
     >
-
         <div class="space-y-4">
             <x-ui.field>
                 <x-ui.label>Email Address</x-ui.label>
