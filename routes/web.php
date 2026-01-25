@@ -40,6 +40,6 @@ Route::middleware(['auth', 'signed'])->group(function () {
     Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
         $request->fulfill();
 
-        return redirect(route('home'));
+        return redirect(route('login'));
     })->name('verification.verify');
 });
