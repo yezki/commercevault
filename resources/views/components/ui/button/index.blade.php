@@ -13,7 +13,8 @@
     'iconVariant' => null,
     'as' => 'button',
     'iconClasses' => null,
-    'squared' => false
+    'squared' => false,
+    'click' => ''
 ])
 
 @php
@@ -160,6 +161,7 @@ $loadingAttributes = $loadingAttributes->merge($loading ? [
         'aria-label' => $squared && blank($slot) ? Str::title($icon ?? $iconAfter ?? 'Button') : null,
     ])"
     data-slot="button"
+    x-on:click="{{ $click }}"
 >
         {{-- This is a special icon component (ui/icon/loading.blade.php) required for the loading indicator --}}
         <div

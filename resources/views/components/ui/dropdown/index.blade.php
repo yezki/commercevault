@@ -7,7 +7,7 @@
         'z-10 [:where(&)]:max-w-96 [:where(&)]:min-w-40 text-start',
         'bg-white dark:bg-neutral-900 border border-black/10 dark:border-white/10 space-y-0.5',
         'rounded-(--dropdown-radius) p-(--dropdown-padding) [--dropdown-radius:var(--radius-box)] [--dropdown-padding:--spacing(.75)]', // adjut padding safely as you need, will still looks perfect
-    ];  
+    ];
 @endphp
 
 <div {{ $attributes }}>
@@ -47,7 +47,7 @@
             },
             shouldCloseDropdown(button, panel, lastFocusedElement) {
                 return (!button.contains(lastFocusedElement) && !panel.contains(lastFocusedElement)) &&
-                    (lastFocusedElement && (button.compareDocumentPosition(lastFocusedElement) & Node.DOCUMENT_POSITION_FOLLOWING));    
+                    (lastFocusedElement && (button.compareDocumentPosition(lastFocusedElement) & Node.DOCUMENT_POSITION_FOLLOWING));
             },
 
         }"
@@ -56,9 +56,9 @@
         x-id="['dropdown-button']"
         class="relative"
     >
-        <div 
+        <div
             x-ref="button"
-            {{ $button->attributes->class('flex items-center px-2 py-1 rounded-field') }}
+            {{ $button->attributes->class('flex items-center py-1 rounded-field') }}
             x-on:keydown.tab.prevent.stop="$focus.focus($focus.within($refs.panel).getFirst())"
             x-on:keydown.down.prevent.stop="$focus.focus($focus.within($refs.panel).getFirst())"
             x-on:keydown.space.stop.prevent="toggle()"
@@ -69,9 +69,9 @@
         >
             {{ $button }}
         </div>
-        
+
         <!-- Main dropdown panel -->
-        <div 
+        <div
             x-show="open"
             x-ref="panel"
             x-anchor.{{ $position }}.offset.6="$refs.button"
