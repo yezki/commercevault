@@ -1,84 +1,113 @@
-# SheafUI Official Starter Kit
 
-The official starter kit to jumpstart your next Laravel application, powered by the SheafUI component platform.
+# CommerceVault
 
-## Installation
-to start using new laravel app using this skeleton
+## Table of contents
+* [What is CommerceVault?](#what-is-commercevault)
+* [Stack used](#stack-used)
+* [Get Started](#get-started)
+	* [Installation](#installation)
+	* [Usage](#usage)
+    * [License](#license)
 
-```shell
- laravel new example-name --using=sheaf/starter-kit
+## What is CommerceVault?
+CommerceVault is an E-commerce Management Platform for anyone who wants to manage their own products, categories, and even payments data.
+
+## Stack used
+- [Laravel](https://laravel.com) - The PHP Framework for web artisans.
+- [Livewire](https://livewire.laravel.com) - Powerful, dynamic, front-end UIs without leaving PHP.
+- [Alpine.js](https://alpinejs.dev) - Your new, lightweight, JavaScript framework.
+- [Tailwind CSS](https://tailwindcss.com) - Utility-first CSS Framework.
+
+## Get Started
+- [Node.js](https://nodejs.org) ``v22.x``.
+- [PHP](https://php.net) ``v8.4.x`` .
+- [Laravel](https://laravel.com) ``v12.x``.
+- [Livewire](https://livewire.laravel.com) ``v3.x``.
+- Setup with [Bun](https://bun.sh) ``v1.x`` and [Composer](https://getcomposer.org) ``v2.9.x`` is recommended.
+
+### Installation
+Clone this repository:
+```bash
+git clone https://github.com/yezki/commercevault.git
+```
+
+Change into the directory:
+```bash
+cd commercevault
+```
+
+Install the dependencies:
+```bash
+# composer dependencies
+composer install
+```
+```bash
+# node.js dependencies
+bun install
+```
+
+### Usage
+Copy and rename `.env.example` file to `.env`:
+```bash
+cp .env.example .env
+```
+Change database environment variables in `.env` file:
+```env
+# you can use your preferred database configuration
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=commercevault
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Migrating database and seeding tables:
+```bash
+# migrating database with tables
+php artisan migrate
+
+# seeding tables in the database
+php artisan db:seed
 ```
 
 
-##  Zero Dependency, Full Control
+Local development server:
+```env
+# change environment variables in `.env` file
+APP_ENV=local
+APP_DEBUG=true
+```
 
-This starter kit requires no external dependencies and gives you **100% ownership** of your code. While powered by SheafUI resources, every line of code is yours to modify and customize as needed.
+```bash
+# run development server
+composer run dev
+```
 
-## ✨ Features
+Serve production build:
+```env
+# change environment variables in `.env` file
+APP_ENV=production
+APP_DEBUG=false
+```
 
-- [x] **SheafUI Integration** - Optional setup for complete development with the SheafUI platform
-- [x] **Complete Auth System** - Login, register, logout, email verification, password reset/forgot, password confirmation - all with comprehensive tests
-- [x] **Clean Dark Theme** - Seamless light/dark mode switching
-- [x] **Flexible Toast System** - User-friendly notifications out of the box
-- [x] **Basic Account Management** - Update account information (name, email) and change password
+```bash
+# optimize composer autoloader
+composer install --optimize-autoloader --no-dev
+```
 
-> [!NOTE]
-> Dashboard and settings pages are temporary implementations. They will be refactored once the `sidebar`, `header`, and `navlist` components are built and integrated.
+```bash
+# cache configuration, route, and view
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
 
-> [!NOTE]
-> also avatar uplaod will be added once the file upload components is built and integrated
+```bash
+# build frontend assets (vite)
+npm run build
+```
 
-
-
-
-## Tech Stack
-
-- **Laravel 12** - Latest Laravel framework
-- **Livewire 3** - Modern reactive components  
-- **Heroicons** - Beautiful SVG icons via `wireui/heroicons`
-- **Sheaf CLI** - SheafUI command-line tools
-- **Tailwind 4** - Modern utility-first CSS framework
-- **Pest 4** - Elegant testing framework
-
-## Included Components
-
-Your starter kit comes pre-loaded with essential UI components:
-
-- [Icon](https://sheafui.dev/docs/components/icon) - SVG icon system
-- [Button](https://sheafui.dev/docs/components/button) - Customizable button variants
-- [Avatar](https://sheafui.dev/docs/components/avatar) - User profile images with fallbacks
-- [Dropdown](https://sheafui.dev/docs/components/dropdown) - Accessible dropdown menus
-- [Input](https://sheafui.dev/docs/components/input) - Form input controls
-- [Separator](https://sheafui.dev/docs/components/separator) - Visual content dividers
-- [Field](https://sheafui.dev/docs/components/field) - Form field wrapper
-- [Fieldset](https://sheafui.dev/docs/components/fieldset) - Grouped form controls
-- [Label](https://sheafui.dev/docs/components/label) - Accessible form labels
-- [Link](https://sheafui.dev/docs/components/link) - Styled navigation links
-- [Theme Switcher](https://sheafui.dev/docs/components/theme-switcher) - Light/dark mode toggle
-- [Toast](https://sheafui.dev/docs/components/toast) - Notification system
-- [Error](https://sheafui.dev/docs/components/error) - Error handling displays
-- [Text](https://sheafui.dev/docs/components/text) - Unified Text styling
-- [Heading](https://sheafui.dev/docs/components/heading) - Heading components
-- [Card](https://sheafui.dev/docs/components/card) - blocks of UI
-
-## Perfect For
-
-- New Laravel projects requiring solid UI foundation.
-- Developers who want proven components without vendor lock-in.
-- Teams needing authentication and theming out of the box.
-
----
-
-Ready to build something amazing? Get started with SheafUI today! 🎉
-
-## Author 
-[MOHAMED CHARRAFI](https://github.com/CharrafiMed)
-
-## Others 
-
-the borders pattern used at home, auth pages was designed by [AYOUB EL HAJJI](https://github.com/Ayoubhj866)
 
 ## License
-
-Sheaf UI is open source software licensed under the [MIT License](LICENSE).
-
+This source code is under [MIT License](LICENSE).
